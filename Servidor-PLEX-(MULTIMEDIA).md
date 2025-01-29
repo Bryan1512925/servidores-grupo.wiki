@@ -1,19 +1,35 @@
-Welcome to the servidores-grupo wiki!
- 
-****servidor plex****
-Descargar/Instalar Plex Media Server
-Este es el servidor multimedia Plex actual en el momento de escribir este artículo. Puede encontrar la versión más actual en la página de descargas de Plex Media Center, que se encuentra [aquí.](https://www.plex.tv/media-server-downloads/#plex-media-server)
 
+ 
+****Instalación del servidor plex****
+* Pasos para descargar, instalar y configurar Plex Media Server
+
+https://www.plex.tv/media-server-downloads/#plex-media-server
+
+1. Primero se debe realizar respectivamente los comandos de:
+
+- sudo apt update
+
+- sudo apt upgrade 
+
+*Este paso asegura que los archivos se encuentren actualizados a la versión más reciente para prevenir que se presenten errores durante la instalación.*
+***
+2. Se procede a utilizar el comando wget.
+
+- *Si previamente no se tenía instalado el aplicativo de wget, se lo deberá descargar desde la terminal durante el proceso de la instalación*
+
+- Una vez realizado los pasos anteriores se deberá ingresar el siguiente comando en la terminal para descargar el archivo ISO de Plex Media Server:
 
 $ wget https://downloads.plex.tv/plex-media-server-new/1.23.4.4712-1f0ed4aea/redhat/plexmediaserver-1.23.4.4712-1f0ed4aea.x86_64.rpm
-Esto habrá descargado el rpm de plexmediaserver en su sistema. Para instalarlo, utilizaremos el comando rpm -ivh . Debe utilizar sudo para hacerlo; de lo contrario, obtendrá un error de permiso denegado.
+
+- Esta acción habrá descargado el rpm de plexmediaserver en el sistema, por lo que para poder instalarlo se deberá utilizar el comando rpm -ivh . Se debe utilizar sudo para hacerlo; caso contrario, se presentará un error de permiso denegado.
 
 ```bash
 sudo rpm -ivh plexmediaserver-1.23.4.4712-1f0ed4aea.x86_64.rpm
 ```
 
- 
-¡Así de fácil! El servidor multimedia Plex ya está instalado en tu servidor sin interfaz gráfica. Habilitémoslo para que se inicie en el momento del arranque
+Una vez realizado los pasos anteriores el servidor multimedia Plex ya se encuentra instalado en tu servidor sin interfaz gráfica.
+
+- Se deberá habilitar el servidor para que pueda funcionar, para ello se usa el comando: 
 $ sudo systemctl enable plexmediaserver.service
 Puede comprobar el estado del servidor multimedia Plex emitiendo este comando.
 ```bash
