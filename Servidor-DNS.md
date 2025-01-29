@@ -311,3 +311,6 @@ Hay una serie de comandos o pasos que pueden ayudar a solucionar un error en con
 Paso 2.3: Una vez configurado el firewall se deberá probar la conexión a red desde el servidor ; curl https://google.com
 
 - En caso de que aun no se permita conectar a la web se deberá verificar que el servidor DNS se encuentre funcionando, que los puertos estén abiertos y revisar registros de firewall para evitar bloqueos, además de que en caso de estar en un router asegurarse que el tráfico esté permitido.
+
+![DNSII](https://github.com/user-attachments/assets/9c76c0fd-e296-4c77-8a5c-0cd334327d36)
+
