@@ -12,12 +12,38 @@ Se mostrará el mensaje que indica que el servidor se encuentra activo -> (activ
       > nslookup bryan-dns.com 127.0.0.1
 
 Si está funcionando correctamente se mostrará la ip que fue configurada para el dominio 
-3. *
+
+3. *Configurar los dispositivos para usar el servidor de DNS*
+
+Se deberá editar el archivo de configuración de red -> > **sudo nano /etc/resolv.conf**
+Agregar dentro del archivo nano la ip mediante -> **nameserver 192.168.1.10** , posteriormente guardar el archivo con ctrl + O y cerrarlo con ctrl + X.
+
+> Para configurar en Windows es una forma distinta 
+- Acceder a configuración > Red e Internet > Cambiar opciones del adaptador. Se deberá hacer click derecho en conexiones de red > Propiedades.
+- Seleccionar protocolo de internet (TCP, IPV4) y hacer click en propiedades, modificar la configuración de la pestaña ''Usar las siguientes direcciones de servidor DNS'' e ingresar la ip colocada. Luego de ello darle a aceptar y guardar cambios.
+
 - Para realizar el servicio de servidor DNS se lo hace de la siguiente manera: 
 
-Para realizar una conexión via web existe una serie de pasos previos
+> Conectarse mediante el router:
+
+Si se desea que todos los dispositivos de la red utilicen automaticamente el servidor de DNS, se lo configura de la siguiente manera ->
+
+- Acceder a interfaz de administración del router en el navegador.
+- Buscar la sección de configuración de DNS e ingresar la ip del servidor DNS como DNS primario.
+- Guardar los cambios y reiniciar el router en caso de ser necesario.
+
+> Una vez realizado dichos cambios se deberá de probar la conexión a la web para poder confirmar que los dispositivos estén correctamente configurados. 
+Además, también de comprobar la resolución de nombres y prueba de conexión mediante los comandos: 
+
+> nslookup google.com
+
+> curl https://google.com
+
+Si se encuentra todo configurado correctamente será posible ver el contenido del html de google.
 
 
+
+# **Pasos utilizados para el servidor DNS**
 > **Mediante un script en bash**
 
 #!/bin/bash
@@ -253,5 +279,35 @@ Posee 4 características diferentes que diferencian al servidor dns del resto
 - La conectividad a la web es de forma inmediata
 - El menú para gestionar el servidor DNS resulta ser muy práctico.
 
+# Error al conectarse al servidor bloqueo por firewall
+Hay una serie de comandos o pasos que pueden ayudar a solucionar un error en conexión de este tipo los cuales son: 
 
+  - Paso 1: Verificar si el firewall se encuentra activo, para ello utilizar el comando:
 
+>sudo systemctl status firewalld ; si el firewall se encuentra activo se verá la palabra active running , caso contrario activarlo con el comando; sudo systemctl start firewalld ; sudo systemctl enable firewalld 
+
+ - Paso 2: Permitir el tráfico via DNS y HTTP; Para que el servidor funcione correctamente se debe permitir el tráfico en los puertos que estén relacionados.
+
+> firewall-cmd --add-port=53/tcp --permanent
+
+> firewall-cmd --add-port=53/udp --permanent
+
+2.1 Permitir el tráfico HTTP y HTTPS:
+
+> firewall-cmd --add-service=http --permanent
+
+> firewall-cmd --add-service=https --permanent
+
+- Paso 2.2 También se puede permitir el tráfico por SSH, es algo opcional pero también es lo recomendado.
+
+> firewall-cmd --add-service=ssh --permanent
+
+*Posteriormente se deberá recargar y verificar las reglas del firewall mediante los siguientes comandos, respectivamente:*
+
+>firewall-cmd --reload 
+
+>firewall-cmd --list-all.
+
+Paso 2.3: Una vez configurado el firewall se deberá probar la conexión a red desde el servidor ; curl https://google.com
+
+- En caso de que aun no se permita conectar a la web se deberá verificar que el servidor DNS se encuentre funcionando, que los puertos estén abiertos y revisar registros de firewall para evitar bloqueos, además de que en caso de estar en un router asegurarse que el tráfico esté permitido.
