@@ -114,102 +114,147 @@ Al final del archivo se debe de añadir lo siguiente:
 
 *#SMTP - configurar la forma de autenticación*
 
-> Smtpd_sasl_type = dovecot
+*Smtpd_sasl_type = dovecot* 
 
-> smtpd sasl path = private/auth
-smtnd sas auth enable = yes
-smtpd sasi security options = noanonymous
-smtpd_sasl local_domain = $myhostname
-smtpd recipient restrictions = permit mynetworks, permit auth destination,
-permit sasl authenticated, reject
-Esc -> :wa
-cambiar a red interna escribimos las direcciones
+*smtpd sasl path = private/auth*
+
+*smtnd sas auth enable = yes*
+
+*smtpd sasi security options = noanonymous*
+
+*smtpd_sasl local_domain = $myhostname*
+
+*smtpd recipient restrictions = permitir mynetworks, permitir auth destination*
+
+*permit sasl authenticated, reject*
+
+*Esc -> :wa*
+
+- Se habilita la autenticación de SASL junto con Dovecot para que sea seguro enviar los correos.
+- Restringe quien puede realizar envíos de correos desde el servidor.
+- Evita mensajes que son anónimos y define un tamaño límite para los correos.
+
+***
+> 5. Para realizar el cambio a red interna se debe escribir los siguientes comandos: 
+
 ifconfig
-systemctl status dhcpd 
-systemctl restart dhcpd
-systemctl status named
-systemctl status vsftpd
-systemctl status httpd
-systemctl enable --now postfix
-añadir al firewall:
-firewall-cmd --add-service=smtp
-firewall-cmd --runtime-to-permanent
-firewall-cmd --list-all
-systemctl restart postfix 
-Systemctl status postfix
-clear
+
+*systemctl status dhcpd*
+
+*systemctl restart dhcpd*
+
+*systemctl status named*
+
+*systemctl status vsftpd*
+
+*systemctl status httpd*
+
+*systemctl enable --now postfix*
+
+Verifica que funcionen correctamente los servicios de la red y los reinicia.
+
+5.1 Para añadir el firewall:
+*firewall-cmd --add-service=smtp*
+
+*firewall-cmd --runtime-to-permanent*
+
+*firewall-cmd --list-all*
+
+*systemctl restart postfix *
+
+*Systemctl status postfix*
+
+*clear*
+La lista de comandos reinicia el servicio Postfix y abre el puerto de SMPT en el firewall.
+
+> 5.1 Configuración de Dovecot
 dovecot:
-cd /etc/dovecot
-ls
-cat conf.d
-1s 
-cd conf.d
-1s 
-cd .. 
-ls
-vim dovecot.conf
+
+*cd /etc/dovecot*
+*vim dovecot.conf*
 dentro del archivo dovecot.conf:
-linea 30 -> descomentar -> eliminar los ::
-Esc -> :wq
-cd conf.d
+* Configura el servicio de dovecot para que posea la capacidad de manejar correos
+
 vim 10-auth.conf
-dentro del 10-auth.conf: linea 10 -> descomentar ->disable_plaintext_auth = yes
-linea 100 -› auth mechanisms = plain login
-Esc ->wq
-vim 10-mail.conf
-dentro del 10-mail.conf:
-linea 30 -> descomentar -> mail location = maildir: ~/Maildir
-Esc -> :wa
+-> descomentar ->disable_plaintext_auth = yes
+-› auth mechanisms = plain login
+- Habilita la autenticación segura usando métodos de plain y login.
+
+- vim 10-mail.conf
+
+Una vez dentro del 10-mail.conf:
+-> mail location = maildir: ~/Maildir
+- Define una ubicación para los correos de Maildir.
+
 vim 10-master.conf
-dentro del 10-master.conf:
+- Dentro de 10-master.conf:
 linea 107-109 -> descomentar
-con espacios
-agregar debajo del mode = 0666 lo siguiente:
+
 user = postfix
+
 group = postfix
-Esc - > : wa
-vim 10-ssl.conf
-dentro del 10-ssl.conf:
+
+Permite que postfix puede autenticarse con Dovecot.
+
+- vim 10-ssl.conf
+Una vez dentro de 10-ssl.conf:
 linea -> ssl = yes
-Esc -> wq
-systemctl enable --now dovecot
-systemctl status firewalld
-activar pop y mapservice si corre el firewall- cdm --add-service={pop3, imap}
-firewall-cmd -- runtime-to-permanent
-firewall-cmd shutdown --list-all now
-Ingresar como superusuario 
-Configurar variables de entorno para el maildir
+
+> Habilita el modo de cifrado SSL en dovecot.
+
+- systemctl enable --now dovecot
+- systemctl status firewalld
+
+---> Activa el nuevo archivo de dovecot y verifica cuál es el estado del firewall. 
+
+- firewall- cdm --add-service={pop3, imap}
+- firewall-cmd -- runtime-to-permanent
+- firewall-cmd shutdown --list-all now
+
+> Abre los puertos que sean necesarios para recibir correos 
+***
+> 6. Configurar variables del entorno para Maildir 
+1. Se debe ngresar como superusuario 
+2. Se procede a configurar variables de entorno para el maildir mediante los comandos: 
 cd /etc
 1s 
 mkdir profile.c
-echo 'export MAIL=$HOME/Maildir' »> /etc/profile.c/mail.sh clear
-Añadir usuario:
-useradd chichande
-passwd chichande 
-password: rodriguez
-useradd chichande2
-passwd chichande2
-password: rodriguez2
-su chichande 
-su chichande2
-contraseña: rodriguez2
-su chichande 
-contraseña: rodriguez
-clear
-su chichande
+echo 'export MAIL=$HOME/Maildir' »> /etc/profile.c/mail.sh clear ---> Este comando define la variable de mail para el almacenamiento de correos.
+
+- Para añadir usuarios:
+
+> useradd chichande
+> passwd chichande
+> password: 123cuatro
+> useradd chichande2
+> passwd chichande2
+> password: prueba1
+ 
+- Crea los usuarios para realizar el envío y recepción de correos. 
+
 mail chichande@centos9.org
 subject: Asunto1
 to:
-Este es el primer mensaje
-salir -> ctrl + d
+'' y lo que haya ''
+
+> 6.1 Verificar la recepción del correo:
+
 cd /home/chichande2
-1s cd Maildir cd new
-1s
+
+cd Maildir cd new
+
 cat "y lo que haya"
-su chichande 
-contraseña: rodriguez cd/home/ chichande
-1s 
-cd Maildir 
-Cd new
-ls
-cat ” y lo que haya ”
+
+Se utiliza dichos comandos para verificar que se recibió correctamente el correo. 
+
+- Los siguientes servicios fueron utilizados para el servidor de correos:
+
+1. Postfix -> Servicio el cual es quien maneja el envío de los correos.
+
+2. Dovecot -> Servicio que permite recibir correos
+
+3. Firewall -> Habilita los distintos puertos como SMTP, IMAP y POP3
+
+4. Autenticación -> Se configura el servidor mediante SASL y Dovecot.
+
+5. Comprobación Final -> Se crean los usuarios y se prueba el servidor mediante envío de correos
