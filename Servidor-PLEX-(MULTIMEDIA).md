@@ -27,7 +27,7 @@ $ wget https://downloads.plex.tv/plex-media-server-new/1.23.4.4712-1f0ed4aea/red
 sudo rpm -ivh plexmediaserver-1.23.4.4712-1f0ed4aea.x86_64.rpm
 ```
 
-Una vez realizado los pasos anteriores el servidor multimedia Plex ya se encuentra instalado en tu servidor sin interfaz gráfica.
+Una vez que ya han sido realizados los pasos anteriores el servidor multimedia de Plex ya se encuentra instalado en el servidor.
 
 - Se deberá habilitar el servidor para que pueda funcionar, para ello se usa el comando: 
 $ sudo systemctl enable plexmediaserver.service
@@ -35,26 +35,29 @@ Puede comprobar el estado del servidor multimedia Plex emitiendo este comando.
 ```bash
 $ systemctl status plexmediaserver.service 
 ```
-Como medida preliminar antes de configurarlo, vamos a crear un directorio donde queremos almacenar nuestro contenido de plex fuera de nuestra carpeta de inicio. La razón para tenerlo fuera de la carpeta de inicio es que, de manera predeterminada, centOS solo permite que el propietario de la carpeta de inicio acceda a ella, no cualquier grupo. Por lo tanto, no queremos cambiar los permisos de toda nuestra carpeta de inicio. Podemos simplemente usar una carpeta fuera de nuestra carpeta de inicio y darle acceso a plex.
+*Como medida preliminar antes de configurarlo, se procede a crear un directorio en donde se desee almacenar el contenido de plex fuera de la carpeta de inicio. La razón para tenerlo fuera de la carpeta de inicio es debido a que, centOS solo permite de manera predeterminada que el propietario de la carpeta de inicio acceda a ella, no cualquier grupo. Por lo tanto, no se quiere cambiar los permisos de toda la carpeta de inicio. Simplemente se puede usar una carpeta fuera de la carpeta de inicio y darle acceso a plex.*
 
 `$ sudo mkdir /plexmovies`
-Ahora queremos agregar el usuario plex a nuestro grupo de usuarios y cambiar la propiedad para que plex pueda leer desde la carpeta.
+
+Ahora se desea agregar el usuario plex a nuestro grupo de usuarios y cambiar la propiedad para que plex pueda leer desde la carpeta.
+
 ```bash
 $ sudo usermod -a -G jeff plex
-Ese comando agrega plex al grupo “jeff”. Tu grupo será tu nombre de usuario a menos que hayas creado grupos separados específicamente```
+Ese comando agrega plex al grupo “jeff”. El grupo será tu nombre de usuario a menos que se hayan creado grupos separados específicamente```
 
-Ahora cambiemos la propiedad y los permisos.
+* Se cambia la propiedad y los permisos.
 `$ sudo chown jeff:jeff /plexmovies/`
 $ chmod 755 /plexmovies/
-Dado que el usuario plex está en el grupo de usuarios, no deberíamos tener problemas para que plex encuentre nuestro contenido.
+Dado que el usuario plex está en el grupo de usuarios, no debería existir problemas para que plex encuentre el contenido.
 
-Para asegurarnos de que todos nuestros cambios se realicen y nuestra configuración se realice correctamente, reinicie plexmediaserver.service.
+Para asegurarse de que todos los cambios se realicen y la configuración se realice correctamente, se debe reinciar plexmediaserver.service con el comando
 
-$ sudo systemctl restart plexmediaserver.service
+> $ sudo systemctl restart plexmediaserver.service
+
 Configuración y puesta en marcha en un servidor sin interfaz gráfica
-Dado que nuestro servidor no tiene interfaz gráfica, no podemos abrir un navegador en él para continuar con la configuración. Por lo tanto, lo que queremos hacer es volver a conectarnos al servidor mediante SSH, pero usaremos algunas opciones adicionales en el comando. El comando que vamos a ejecutar vinculará y abrirá una conexión a la que podemos acceder localmente en nuestra máquina principal. Asegúrese de saber la dirección IP de su servidor plex. Si no la conoce, puede usar el comando ip para averiguarlo.
+Dado que el servidor no posee interfaz gráfica, no se puede abrir un navegador en él para continuar con la configuración. Por lo tanto, lo que se busca hacer es volver a conectarse al servidor mediante SSH, pero deberá usarse algunas opciones adicionales en el comando. El comando que va a ejecutar vinculará y abrirá una conexión a la que se puede acceder localmente en nuestra máquina principal. Hay que asegurarse de saber la dirección IP de su servidor plex. En caso de no conocerla se deberá utilizar el comando ip.
  
-Como podemos ver, mi servidor está ubicado en 172.16.1.187. Voy a iniciar sesión nuevamente en el servidor mediante SSH con diferentes opciones en el comando. Cambie el comando para que se ajuste a su usuario y a la dirección IP de su servidor.
+Como podemos ver, el servidor está ubicado en 172.16.1.187. Se procederá iniciar sesión nuevamente en el servidor mediante SSH con diferentes opciones en el comando. Cambie el comando para que se ajuste a su usuario y a la dirección IP de su servidor.
 
 ssh usuario@dirección.ip.del.servidor -L 8888:localhost:32400
 
