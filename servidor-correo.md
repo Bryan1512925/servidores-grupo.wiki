@@ -258,3 +258,4 @@ Se utiliza dichos comandos para verificar que se recibió correctamente el corre
 4. Autenticación -> Se configura el servidor mediante SASL y Dovecot.
 
 5. Comprobación Final -> Se crean los usuarios y se prueba el servidor mediante envío de correos
+![SERVIDORDECORREO](https://github.com/user-attachments/assets/fb300d08-b14d-49c1-91ef-27470e0922d4)
