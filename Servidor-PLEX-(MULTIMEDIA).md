@@ -39,6 +39,9 @@ $ systemctl status plexmediaserver.service
 
 `$ sudo mkdir /plexmovies`
 
+![SPLEX2](https://github.com/user-attachments/assets/232dff0b-f312-41bc-ad86-58a821673755)
+
+
 Ahora se desea agregar el usuario plex a nuestro grupo de usuarios y cambiar la propiedad para que plex pueda leer desde la carpeta.
 
 ```bash
@@ -62,3 +65,4 @@ Como podemos ver, el servidor está ubicado en 172.16.1.187. Se procederá inici
 ssh usuario@dirección.ip.del.servidor -L 8888:localhost:32400
 
 % ssh jeff@172.16.1.187 -L 8888:localhost:32400
+
