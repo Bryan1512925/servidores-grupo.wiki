@@ -3,7 +3,7 @@ Claro! Aquí tienes los comandos básicos para instalar y configurar un servidor
 Instalar los repositorios EPEL:
 
 ```bash
-sudo yum install epel-release
+> sudo yum install epel-release
 Instalar Postfix:``
 
 ``bash
