@@ -1,3 +1,5 @@
+Instalación y configuración del servidor Issabel
+1. 
 sudo yum update -y
 sudo yum install -y wget
 wget -O - http://repo.issabel.org/issabel4-netinstall.iso | sudo dd of=/dev/sdX bs=4M
