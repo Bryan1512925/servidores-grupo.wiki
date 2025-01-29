@@ -1,52 +1,65 @@
-Claro! Aquí tienes los comandos básicos para instalar y configurar un servidor de correo en CentOS utilizando Postfix y Dovecot:
+**Listado de comandos para realizar la instalación y configuración de un servidor de correo en CentOS utilizando las herramientas de Postfix y Dovecot**
 
-Instalar los repositorios EPEL:
+> 1. **Instalar los repositorios EPEL:**
 
-```bash
-> sudo yum install epel-release
-Instalar Postfix:``
+- sudo yum install epel-release ---> El comando habilita al repositorio EPEL el cual contiene el software adicional y necesario para el funcionamiento del servidor, dicho software no viene incluido en los repositorios de Centos. 
+
+***
+
+> 2. **Instalar Postfix:``**
+
+- sudo yum install postfix ---> Instala el servidor de correos MTA, el cual envía y recibe correos electrónicos 
+
+> 2.1 Instalar Dovecot:´´´
+
+- sudo yum install dovecot ---> Instala el servicio IMAP y POP3, el cual permite que los usuarios recuperen sus correos.
+
+> 2.2 **Configurar Postfix**
+
+Para editar la configuración del archivo Postfix se debe ingresar el comando
+
+- sudo nano /etc/postfix/main.cf
+
+Dentro del archivo nano de postfix se realiza una serie de comandos para configurarlo:
+
+| bash |
+> *myhostname = tu_dominio.com ---> Define el nombre del servidor, el cual debe coincidir con el dominio configurado anteriormente en el servidor.*
+
+> *mydomain = tu_dominio.com ---> Especifica a que dominio pertenece el servidor*
+
+> *myorigin = $mydomain ---> Define un dominio el cual servirá como dirección de remitente para los correos que se envien*
+
+> *inet_interfaces = all ---> Indica que el servicio postfix escuchará a todas las interfaces de la red*
+
+> *mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain ---> Indica cual es destino y permite que acepte correos de forma local*
+
+2.3 **Configuración de dovecot, editar el archivo de configuración de Dovecot** 
+Para realizar la configuracion de Dovecot hay una serie de comandos a realizarse:
+
+| Dentro de la interfaz de bash se realiza |
+
+sudo nano /etc/dovecot/dovecot.conf ---> El comando ingresa a la configuración del aplicativo dovecot.
+
+- Seguido de ello se deben configurar los parámetros:
 
 ``bash
-sudo yum install postfix
-Instalar Dovecot:´´´
+protocols = imap pop3 ---> Activa protocolos IMAP y POP3 
+mail_location = maildir:~/Maildir ---> Define la ubicación de donde estarán los correos.
+***
+> 3. Para iniciar y habilitar los servicios se siguen los siguientes comandos:
 
-bash
-sudo yum install dovecot
-Configurar Postfix: Edita el archivo de configuración de Postfix:
-
-bash
-sudo nano /etc/postfix/main.cf
-Asegúrate de configurar los siguientes parámetros:
-
-bash
-myhostname = tu_dominio.com
-mydomain = tu_dominio.com
-myorigin = $mydomain
-inet_interfaces = all
-mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
-Configurar Dovecot: Edita el archivo de configuración de Dovecot:
-
-bash
-sudo nano /etc/dovecot/dovecot.conf
-Asegúrate de configurar los siguientes parámetros:
-
-``bash
-protocols = imap pop3
-mail_location = maildir:~/Maildir
-Iniciar y habilitar los servicios:
-
-bash
-sudo systemctl start postfix
+sudo systemctl start postfix 
 sudo systemctl enable postfix
 sudo systemctl start dovecot
 sudo systemctl enable dovecot
-Configurar el cortafuegos:
 
-bash
+- Para configurar las opciones del firewall:
 sudo firewall-cmd --add-service=smtp --permanent
 sudo firewall-cmd --add-service=imap --permanent
 sudo firewall-cmd --add-service=pop3 --permanent
 sudo firewall-cmd --reload
+***
+> 4. Verifica y confirma que el servicio Postfix, Dovecot y s-nail estén correctamente instalados.
 yum -y install postfix
 yum -y install dovecot
 Yum -y install s-nail
@@ -56,36 +69,54 @@ find postfix
 find dovecot
 cd /etc
 clear
+- ---> Prueba de conexión correcta a internet además de buscar los archivos de postfix y dovecot.
 
 dnf -y install postfix
-dnf -y install dovecot
-1s
-cd /etc/postfix/
-1s
-cp main.cf main.cf.orig
-1s
-vim main.cf
-dentro del main.cf:
-linea 95 -> myhostname -> borrar el # -> poner myhostname = servercentos
-verificamos en otro cmd dominio :hostname
-linea 102 -> mydomain →> borrar el # -> poner mydomain- centos9.org
-linea 118 -> myorigin -> borarr el #
-Jinea 135 -> inet interfaces -> comentar con#
-linea 132 -> inet interfaces - all -› descomentar con #
+dnf -y install dovecot 
 
-linea 138 -> inet_protocols = ipv4
-linea 183 -> mydestination-> poner el #
-linea 184 -> mydestination -> borrar el #
-linea 283-> mynetworks =  192.166.0.0/16
-linea 438 -> home mailbox = Maildir/ -> borrar el #
-linea 593 -> añadir -> smtpd banner = Smyhostname ESMTP
-final del archivo añadir lo siguiente:
-disabled_verify_command = yes
-smtpd helo required = yes
-message size limit = 10240000
-#SMTP - configuración de autenticación
-Smtpd_sasl_type = dovecot
-smtpd sasl path = private/auth
+- *Algunas versiones utilizan dnf en lugar de utilizar yum*
+
+
+cd /etc/postfix/
+cp main.cf main.cf.orig
+vim main.cf
+- El comando cd y cp crean y mueven una copia de seguridad para el archivo
+
+Una vez dentro del archivo main.cf:
+-  myhostname = servercentos ---> Define cual es el nombre del servidor 
+
+dominio :hostname
+ - mydomain- centos9.org ---> Establece cual es el dominio del correo.
+
+- myorigin 
+
+- inet interfaces 
+
+- inet interfaces - all 
+
+- inet_protocols = ipv4 ---> Configura Postfix para que solo utilice IPV4
+
+- mydestination-> con #
+mydestination -> sin # ---> Modifica la lista de los dominios en los cuales el servidor aceptará correos.
+
+- mynetworks =  192.166.0.0/16 ---> Especifica de manera mas clara que redes pueden enviar los correos.
+
+home mailbox = Maildir/ -> Define de que forma los correos se almacenen en el formato Maildir.
+
+- smtpd banner = Smyhostname ESMTP ---> Opción de personalización para el mensaje de bienvenida al servidor.
+
+Al final del archivo se debe de añadir lo siguiente:
+*disabled_verify_command = yes*
+
+*smtpd helo required = yes*
+
+ *message size limit = 10240000*
+
+*#SMTP - configurar la forma de autenticación*
+
+> Smtpd_sasl_type = dovecot
+
+> smtpd sasl path = private/auth
 smtnd sas auth enable = yes
 smtpd sasi security options = noanonymous
 smtpd_sasl local_domain = $myhostname
