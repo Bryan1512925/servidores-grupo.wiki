@@ -15,23 +15,24 @@ Instalación y configuración del servidor Issabel
 Mediante los dos siguientes comandos se puede realizar respectivamente: 
 
 - *sudo systemctl start firewalld* -> Inicia el servicio del firewall*
+
 - *sudo systemctl enable firewalld* -> Configura el firewall para iniciar junto al sistema de forma automática al arrancarlo.*
 ***
 > 3. Se abren los puertos necesarios para el firewall
 
-sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=22/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=5060-5065/udp --permanent
-sudo systemctl start firewalld
-sudo systemctl enable firewalld
-sudo firewall-cmd --reload
+- *El comando firewall-cmd --zone=public --add-port=XX/protocol --permanent -> Abre los puertos en la zona pública del firewall.*
 
-sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=22/tcp --permanent
-sudo firewall-cmd --zone=public --add-port=5060-5065/udp --permanent
-sudo firewall-cmd --zone=public --add-port=10000-20000/udp --permanent
+-*sudo firewall-cmd --zone=public --add-port=80/tcp --permanent* -> El numero 80 indica acceso mediante web, es decir vía HTTP*
+
+-*sudo firewall-cmd --zone=public --add-port=443/tcp --permanent -> 443 indica acceso web seguro.*
+
+-*sudo firewall-cmd --zone=public --add-port=22/tcp --permanent -> Número 22 es el acceso SSH mediante acceso remoto.*
+
+-*sudo firewall-cmd --zone=public --add-port=5060-5065/udp --permanent -> El número 5060-5065 indica el protocolo de SIP para el servidor de VoIP.*
+
+- sudo firewall-cmd --reload -> Aplica los cambios realizados en el firewall. 
+
+sudo firewall-cmd --zone=public --add-port=10000-20000/udp --permanent -> Útil para realizar el RTP, audio para el servidor de voz ip.
 
 
 
