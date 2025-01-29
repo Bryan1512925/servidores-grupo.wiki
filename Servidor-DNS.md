@@ -1,5 +1,22 @@
+                                                                 - SERVIDOR DE DNS
+
 *Un servidor de DNS es un software que utiliza una base de datos del tipo DNS. Su función principal es conectar los nombres de un dominio con las direcciones IPs de los servidores, lo que permitirá a los usuarios acceder sin necesidad de conocer las direcciones ip correspondientes.*
+> **Cómo conectarse a la web mediante servidor DNS**
+1. *Como primer paso para conectarse se debe asegurar que el servidor DNS se encuentre activo, para ello se ejecuta el siguiente comando:*
+
+      > *sudo systemctl status named*
+
+Se mostrará el mensaje que indica que el servidor se encuentra activo -> (active(running))
+
+2. *Probar la resolución de nombres de forma local en el servidor*
+      > nslookup bryan-dns.com 127.0.0.1
+
+Si está funcionando correctamente se mostrará la ip que fue configurada para el dominio 
+3. *
 - Para realizar el servicio de servidor DNS se lo hace de la siguiente manera: 
+
+Para realizar una conexión via web existe una serie de pasos previos
+
 
 > **Mediante un script en bash**
 
