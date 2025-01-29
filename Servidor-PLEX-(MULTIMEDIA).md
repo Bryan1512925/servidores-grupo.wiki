@@ -44,6 +44,8 @@ $ systemctl status plexmediaserver.service
 
 Ahora se desea agregar el usuario plex a nuestro grupo de usuarios y cambiar la propiedad para que plex pueda leer desde la carpeta.
 
+![SPLEX](https://github.com/user-attachments/assets/7d27b1a3-db8c-4775-944a-2e15494c9f3e)
+
 ```bash
 $ sudo usermod -a -G jeff plex
 Ese comando agrega plex al grupo “jeff”. El grupo será tu nombre de usuario a menos que se hayan creado grupos separados específicamente```
@@ -51,7 +53,9 @@ Ese comando agrega plex al grupo “jeff”. El grupo será tu nombre de usuario
 * Se cambia la propiedad y los permisos.
 `$ sudo chown jeff:jeff /plexmovies/`
 $ chmod 755 /plexmovies/
-Dado que el usuario plex está en el grupo de usuarios, no debería existir problemas para que plex encuentre el contenido.
+Dado que el usuario plex está en el grupo de usuario
+
+s, no debería existir problemas para que plex encuentre el contenido.
 
 Para asegurarse de que todos los cambios se realicen y la configuración se realice correctamente, se debe reinciar plexmediaserver.service con el comando
 
