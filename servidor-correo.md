@@ -3,11 +3,7 @@
     <img src="https://private-user-images.githubusercontent.com/192613022/408294364-b9bc4c26-9e94-436f-839a-229a55e64bfc.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzgyNzEzNDYsIm5iZiI6MTczODI3MTA0NiwicGF0aCI6Ii8xOTI2MTMwMjIvNDA4Mjk0MzY0LWI5YmM0YzI2LTllOTQtNDM2Zi04MzlhLTIyOWE1NWU2NGJmYy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUwMTMwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MDEzMFQyMTA0MDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1mMjA5MWU5ZDEzNDZiZTg2ZDgwN2Q0ZjgwZWQ1YjVlNzViNjJjZmFiODY0MzM0OWIzYzE4MjM3MjI5ZGJlNWIxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.UJrQHL1YSE_tj60Du42T8GXv2Y1F4JZ5Gm7l9JQkoRQ" alt="TEC.AZUAY" width="370"/>
 </p>
 
-<h1 align="center">Procedimiento seguido para configurar el servi</h1>
-
-
-<h1 align="center">Servidor de Correo</h1>
-
+<h1 align="center">Servidor de Correos</h1>
 
 
 **Listado de comandos para realizar la instalación y configuración de un servidor de correo en CentOS utilizando las herramientas de Postfix y Dovecot**
