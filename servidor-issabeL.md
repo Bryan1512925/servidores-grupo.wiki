@@ -34,7 +34,7 @@ Mediante los dos siguientes comandos se puede realizar respectivamente:
 
 sudo firewall-cmd --zone=public --add-port=10000-20000/udp --permanent -> Útil para realizar el RTP, audio para el servidor de voz ip.
 
-
+![serverissabel](https://github.com/user-attachments/assets/34e328f2-c3e7-43a2-8b7a-d647f18ee3c8)
 
 
 
