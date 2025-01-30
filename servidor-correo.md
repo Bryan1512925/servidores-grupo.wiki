@@ -1,3 +1,9 @@
+
+<img src="imagen-izquierda.png" width="100"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="imagen-derecha.png" width="100">
+
+
+
+
 **Listado de comandos para realizar la instalación y configuración de un servidor de correo en CentOS utilizando las herramientas de Postfix y Dovecot**
 
 > 1. **Instalar los repositorios EPEL:**
